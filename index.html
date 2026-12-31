@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>3Dブロック崩し</title>
+<meta name="claude:search" content="箱型コートの奥に積まれたブロックを、手前のパドルでボールを打ち返して崩す3次元のブロック崩しゲーム。マウス、タッチ、キーボードで遊べる。赤い背景に木の床と白い壁のスカッシュコート風の見た目。3D Breakout / Arkanoid 風。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header>
+  <dl>
+    <div><dt>得点</dt><dd id="score">0</dd></div>
+    <div><dt>最高</dt><dd id="best">0</dd></div>
+    <div><dt>面</dt><dd id="level">1</dd></div>
+    <div><dt>残り</dt><dd id="lives">3</dd></div>
+  </dl>
+  <nav>
+    <button id="mute" type="button">消音</button>
+    <button id="pause" type="button" disabled>一時停止</button>
+  </nav>
+</header>
+<main id="stage">
+  <canvas id="court"></canvas>
+  <p id="toast" role="status"></p>
+  <p id="hint"></p>
+  <section id="panel">
+    <h1 id="title">3Dブロック崩し</h1>
+    <p id="note">読み込んでいます…</p>
+    <ul id="guide">
+      <li>マウス、ドラッグ、矢印キーでパドルを動かす</li>
+      <li>パドルの端で打つと角度がつく</li>
+      <li>赤い輪がボールの届く位置</li>
+    </ul>
+    <button id="go" type="button" hidden>はじめる</button>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
